@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editor de diagramas de flujo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/pouchdb@7.3.1/dist/pouchdb.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Editor de diagramas de flujo</h1>
+    <div class="diagram-info">
+      <input id="diagram-name" type="text" placeholder="Ponle un nombre a tu diagrama..." />
+      <div class="buttons">
+        <button id="export-json">Descargar JSON</button>
+        <button id="save-diagram">Guardar en PouchDB</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="sidebar">
+      <div class="instructions-section">
+        <button class="toggle-instructions" id="toggle-instructions">
+          Instrucciones
+          <span class="arrow">▼</span>
+        </button>
+        <div class="instructions-content" id="instructions-content">
+          <p>
+            <strong>Para crear:</strong> Arrastra el elemento que desees de la sidebar al canvas de trabajo.<br><br>
+            <strong>Para mover:</strong> Arrastra el elemento que desees en el canvas de trabajo.<br><br>
+            <strong>Para conectar:</strong> Arrastra el punto azul en el elemento que desees hacia el otro nodo.<br><br>
+            <strong>Para eliminar:</strong> Haz clic derecho en el elemento que desees eliminar.
+          </p>
+        </div>
+      </div>
+      <h2>Elementos</h2>
+      <div class="element" draggable="true" data-type="inicio">
+        <svg width="80" height="40" viewBox="0 0 80 40">
+          <ellipse cx="40" cy="20" rx="35" ry="15" class="sidebar-element"/>
+        </svg>
+        <span>Inicio / Fin</span>
+      </div>
+
+      <div class="element" draggable="true" data-type="io">
+        <svg width="80" height="40" viewBox="0 0 80 40">
+          <polygon points="10,10 70,10 60,30 0,30" class="sidebar-element"/>
+        </svg>
+        <span>Entrada / Salida</span>
+      </div>
+
+      <div class="element" draggable="true" data-type="proceso">
+        <svg width="80" height="40" viewBox="0 0 80 40">
+          <rect x="10" y="10" width="60" height="20" class="sidebar-element"/>
+        </svg>
+        <span>Proceso</span>
+      </div>
+
+      <div class="element" draggable="true" data-type="decision">
+        <svg width="80" height="60" viewBox="0 0 80 60">
+          <polygon points="40,5 75,30 40,55 5,30" class="sidebar-element"/>
+        </svg>
+        <span>Decision</span>
+      </div>
+
+      <div class="element" draggable="true" data-type="comentario">
+        <svg width="80" height="40" viewBox="0 0 80 40">
+          <rect x="10" y="10" width="60" height="20" class="sidebar-element sidebar-comentario"/>
+        </svg>
+        <span>Comentario</span>
+      </div>
+    </div>
+
+    <main>
+      <svg id="diagram-canvas" width="100%" height="1200">
+        <defs>
+          <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="2.5" orient="auto">
+            <polygon points="0 0, 8 2.5, 0 5" fill="#042646" />
+          </marker>
+        </defs>
+        <g id="connections-layer"></g>
+        <g id="temp-connection-layer"></g>
+        <g id="nodes-layer"></g>
+      </svg>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
